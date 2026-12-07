@@ -75,6 +75,9 @@ export function useHttpClient<T>(): UseHttpClientResponse<T> {
                 //errorMessage = responetError?.message ?? "You are unauthorized to access this resource."
                 dontShowMessage = true
                 logout()
+            } else if (error.response?.status === 500) {
+                errorMessage = "The server is busy right now. Please try again in a moment.";
+
             } else if (responetError?.failed === true && responetError?.validationErrors && Object.keys(responetError?.validationErrors).length > 0) {
 
                 Object.keys(responetError?.validationErrors).map((key) => {
@@ -86,7 +89,7 @@ export function useHttpClient<T>(): UseHttpClientResponse<T> {
                 errorMessage = responetError.message
 
             } else if (error?.code === "ERR_NETWORK") {
-                errorMessage = "Please check your internet Connection and try again";
+                errorMessage = "Your connection is not stable";
 
             } else if (error?.code === "ECONNABORTED") {
                 errorMessage = "Time out error, Please try again";
